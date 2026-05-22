@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Inmersivo de Escritura: El Prólogo</title>
+    <!-- Tailwind CSS para diseño minimalista y elegante -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        arena: '#F5EFE6',
+                        tierra: '#E8DFD8',
+                        terracota: '#C55A43',
+                        oliva: '#4A533C',
+                        carbon: '#2D2D2D'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tab-contenido { display: none; }
+        .tab-contenido.activa { display: block; }
+        .propuesta-text { display: none; }
+        .propuesta-text.activa { display: block; }
+    </style>
+</head>
+<body class="bg-arena text-carbon font-sans min-h-screen flex flex-col p-4 md:p-6 selection:bg-terracota selection:text-white">
+
+    <!-- CABECERA DE LA INTERFAZ -->
+    <header class="w-full max-w-7xl mx-auto border-b border-oliva/20 pb-3 mb-4 flex justify-between items-center">
+        <div>
+            <h1 class="text-xs uppercase tracking-widest text-oliva font-bold">Workspace de Creación Literaria</h1>
+            <p class="text-lg font-serif font-bold text-carbon">Taller de Co-Escritura: El Prólogo Rulfiano</p>
+        </div>
+        <div class="text-right">
+            <span class="text-[10px] bg-oliva/10 text-oliva border border-oliva/20 px-2.5 py-1 rounded-md font-mono">Modo: Inmersivo Activo</span>
+        </div>
+    </header>
+
+    <!-- ENTORNÓ DE TRABAJO EN DOS COLUMNAS -->
+    <div class="w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-6 items-stretch flex-grow">
+        
+        <!-- ================= COLUMNA IZQUIERDA: PANEL DE CONSULTA PERMANENTE ================= -->
+        <aside class="w-full lg:w-5/12 bg-white/90 border border-oliva/10 rounded-2xl p-4 md:p-5 shadow-lg flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="border-b pb-2">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-terracota">📚 Biblioteca de Consulta Rápida</h2>
+                    <p class="text-[11px] text-oliva">Haz clic en los cuentos o conectores para guiar tu inspiración sin salir del lienzo.</p>
+                </div>
+
+                <!-- Botones de Pestañas de Consulta -->
+                <div class="flex flex-wrap gap-1 bg-tierra/40 p-1 rounded-lg">
+                    <button id="btnCuento1" onclick="activarConsulta('cuento1')" class="flex-1 text-center py-1.5 px-2 text-[11px] font-bold rounded-md bg-white text-terracota shadow-sm transition-all">Luvina</button>
+                    <button id="btnCuento2" onclick="activarConsulta('cuento2')" class="flex-1 text-center py-1.5 px-2 text-[11px] font-bold rounded-md text-oliva hover:bg-white/50 transition-all">S. Muy Pobres</button>
+                    <button id="btnCuento3" onclick="activarConsulta('cuento3')" class="flex-1 text-center py-1.5 px-2 text-[11px] font-bold rounded-md text-oliva hover:bg-white/50 transition-all">M. Arcángel</button>
+                    <button id="btnConectores" onclick="activarConsulta('conectores')" class="flex-1 text-center py-1.5 px-2 text-[11px] font-bold rounded-md text-oliva hover:bg-white/50 transition-all">🔧 Conectores</button>
+                </div>
+
+                <!-- CONTENIDOS DE CONSULTA -->
+                <div class="bg-arena/30 border border-oliva/10 p-4 rounded-xl min-h-[320px] max-h-[420px] overflow-y-auto">
+                    
+                    <!-- LUVINA -->
+                    <div id="info-cuento1" class="tab-contenido activa space-y-3 text-xs">
+                        <div class="flex items-center gap-2 border-b pb-1">
+                            <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                            <h3 class="font-serif font-bold text-carbon text-sm">Claves de "Luvina"</h3>
+                        </div>
+                        <p>🌪️ <strong>Problemática:</strong> La desolación absoluta, el abandono estatal crónico y la desesperanza existencial de un pueblo fantasma.</p>
+                        <p>⚖️ <strong>Conflictos:</strong> <br>• <em>Exterior:</em> Los habitantes contra el viento helado y la tierra estéril.<br>• <em>Interior:</em> La pérdida de ilusión y el alma vacía del maestro.</p>
+                        <p>🔥 <strong>El Nudo:</strong> El instante en que se advierte que de Luvina nadie puede escapar; el arraigo a la miseria es eterno.</p>
+                        <p>🎨 <strong>Lo Simbólico:</strong> El viento gris (el tiempo detenido, el susurro de los muertos); el cerro de piedra sin vida.</p>
+                        <p>✍️ <strong>Lenguaje:</strong> Frases cortas y tajantes que caen pesadas. Repeticiones rítmicas del cansancio: <em>"Allí el tiempo es muy largo. Es el puro abandono".</em></p>
+                    </div>
+
+                    <!-- ES QUE SOMOS MUY POBRES -->
+                    <div id="info-cuento2" class="tab-contenido space-y-3 text-xs">
+                        <div class="flex items-center gap-2 border-b pb-1">
+                            <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                            <h3 class="font-serif font-bold text-carbon text-sm">Claves de "Es que somos muy pobres"</h3>
+                        </div>
+                        <p>🌊 <strong>Problemática:</strong> La pobreza que deshumaniza y la fatalidad destructiva impuesta por el entorno natural.</p>
+                        <p>⚖️ <strong>Conflictos:</strong> <br>• <em>Exterior:</em> El río desbocado que sube y destruye el patrimonio familiar.<br>• <em>Interior:</em> La desesperación moral de la familia ante el destino desamparado de la hermana menor.</p>
+                        <p>🔥 <strong>El Nudo:</strong> La confirmación de que la vaca "La Serpentina" se ha ahogado en la corriente, sellando su dote.</p>
+                        <p>🎨 <strong>Lo Simbólico:</strong> El río revuelto (la fatalidad que lo arrastra todo); la vaca perdida (la única frontera entre la dignidad y la perdición social).</p>
+                        <p>✍️ <strong>Lenguaje:</strong> Oralidad infantil transparente y cruda. Metáforas cotidianas limpias de adornos: <em>"Por su cara corrían chorretes de agua sucia..."</em></p>
+                    </div>
+
+                    <!-- LA HERENCIA DE MATILDE ARCÁNGEL -->
+                    <div id="info-cuento3" class="tab-contenido space-y-3 text-xs">
+                        <div class="flex items-center gap-2 border-b pb-1">
+                            <span class="w-2 h-2 rounded-full bg-terracota"></span>
+                            <h3 class="font-serif font-bold text-carbon text-sm">Claves de "La herencia de Matilde Arcángel"</h3>
+                        </div>
+                        <p>🐎 <strong>Problemática:</strong> El rencor transgeneracional, las grietas del dolor familiar y la violencia histórica de la revolución.</p>
+                        <p>⚖️ <strong>Conflictos:</strong> <br>• <em>Exterior:</em> Las balas y la violencia del movimiento armado externo.<br>• <em>Interior:</em> El odio rumiante del padre que culpa al hijo por la muerte de la madre.</p>
+                        <p>🔥 <strong>El Nudo:</strong> El enfrentamiento silencioso de ambas vidas destruidas por la misma pérdida, encontrando unión solo en la tragedia final.</p>
+                        <p>🎨 <strong>Lo Simbólico:</strong> El caballo desbocado (la pasión descontrolada y la muerte); el nombre de Matilde (la cicatriz abierta en la memoria).</p>
+                        <p>✍️ <strong>Lenguaje:</strong> Uso marcado de giros lingüísticos tradicionales de Jalisco y arcaísmos regionales que amarran el odio a la tierra.</p>
+                    </div>
+
+                    <!-- CONECTORES DISCURSIVOS -->
+                    <div id="info-conectores" class="tab-contenido space-y-3 text-xs">
+                        <div class="flex items-center gap-2 border-b pb-1">
+                            <span class="w-2 h-2 rounded-full bg-oliva"></span>
+                            <h3 class="font-serif font-bold text-carbon text-sm">🔧 Caja de Herramientas Estructurales</h3>
+                        </div>
+                        <div class="space-y-2">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-terracota block">Para la Introducción:</span>
+                                <ul class="list-disc list-inside text-[11px] space-y-0.5 font-mono bg-white p-1.5 border rounded">
+                                    <li>"Al adentrarnos en las páginas de esta antología..."</li>
+                                    <li>"El hilo conductor que teje estos relatos es..."</li>
+                                    <li>"Haga de cuenta, lector, que al abrir este libro..."</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-terracota block">Para el Desarrollo:</span>
+                                <ul class="list-disc list-inside text-[11px] space-y-0.5 font-mono bg-white p-1.5 border rounded">
+                                    <li>"En Luvina presenciamos un conflicto exterior donde..."</li>
+                                    <li>"El nudo dramático se intensifica cuando..."</li>
+                                    <li>"A diferencia de la tierra seca, en 'Es que somos'..."</li>
+                                    <li>"Esta realidad se materializa a través del símbolo de..."</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-terracota block">Para el Cierre:</span>
+                                <ul class="list-disc list-inside text-[11px] space-y-0.5 font-mono bg-white p-1.5 border rounded">
+                                    <li>"En conclusión, esta selección invita a..."</li>
+                                    <li>"Queda en manos del lector descifrar..."</li>
+                                    <li>"Escuche los silencios que hay entre línea y línea..."</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RECORDATORIO METODOLÓGICO -->
+            <div class="mt-4 p-3 bg-oliva/5 rounded-xl border border-oliva/20 text-[11px] text-carbon space-y-1">
+                <span class="font-bold text-oliva block uppercase text-[9px] tracking-wider">🎯 Recordatorio de la Estructura:</span>
+                <p><strong>1. Introducción:</strong> Presenta el paraguas de la problemática con frases cortas y contundentes.<br>
+                <strong>2. Desarrollo:</strong> Narra las batallas (conflictos), quiebres (nudos) y los símbolos rulfianos.<br>
+                <strong>3. Cierre:</strong> Despídete sin rodeos, permitiendo que el silencio de la página hable solo.</p>
+            </div>
+        </aside>
+
+        <!-- ================= COLUMNA DERECHA: EL LIENZO DE ESCRITURA LÍQUIDA ================= -->
+        <main class="flex-grow w-full lg:w-7/12 bg-white/90 border border-oliva/10 rounded-2xl p-4 md:p-5 shadow-lg flex flex-col justify-between">
+            <div class="space-y-4 h-full flex flex-col">
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-2 gap-2">
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-carbon">✒️ Lienzo del Laboratorio</h2>
+                        <p class="text-[11px] text-oliva">Redacta y guarda hasta tres variaciones o borradores independientes.</p>
+                    </div>
+                    
+                    <!-- Pestañas de las Propuestas -->
+                    <div class="flex gap-1 bg-stone-100 p-1 rounded-md border text-xs">
+                        <button id="btnProp1" onclick="cambiarPropuesta(1)" class="px-3 py-1 font-bold rounded bg-white text-terracota shadow-sm">Propuesta 1</button>
+                        <button id="btnProp2" onclick="cambiarPropuesta(2)" class="px-3 py-1 font-bold rounded text-stone-500 hover:text-carbon">Propuesta 2</button>
+                        <button id="btnProp3" onclick="cambiarPropuesta(3)" class="px-3 py-1 font-bold rounded text-stone-500 hover:text-carbon">Propuesta 3</button>
+                    </div>
+                </div>
+
+                <!-- ÁREAS DE TEXTO (TEXTAREAS INDEPENDIENTES) -->
+                <div class="flex-grow flex flex-col min-h-[300px]">
+                    <!-- Propuesta 1 -->
+                    <div id="contenedor-prop1" class="propuesta-text activa flex-grow flex flex-col">
+                        <label class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1 block">Borrador 1 / Enfoque Libre</label>
+                        <textarea id="txtProp1" placeholder="Haga de cuenta, lector, que al abrir este libro usted entra..." class="w-full flex-grow p-4 bg-arena/20 border border-oliva/20 rounded-xl font-serif text-sm focus:outline-none focus:ring-2 focus:ring-terracota/40 resize-none leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- Propuesta 2 -->
+                    <div id="contenedor-prop2" class="propuesta-text flex-grow flex flex-col">
+                        <label class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1 block">Borrador 2 / Enfoque Analítico Seco</label>
+                        <textarea id="txtProp2" placeholder="Redactar sobre Juan Rulfo es entrar a un universo de palabras contundentes..." class="w-full flex-grow p-4 bg-arena/20 border border-oliva/20 rounded-xl font-serif text-sm focus:outline-none focus:ring-2 focus:ring-terracota/40 resize-none leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- Propuesta 3 -->
+                    <div id="contenedor-prop3" class="propuesta-text flex-grow flex flex-col">
+                        <label class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1 block">Borrador 3 / Enfoque Poético-Oral</label>
+                        <textarea id="txtProp3" placeholder="Hay libros que hablan recio y otros que susurran..." class="w-full flex-grow p-4 bg-arena/20 border border-oliva/20 rounded-xl font-serif text-sm focus:outline-none focus:ring-2 focus:ring-terracota/40 resize-none leading-relaxed"></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PANEL DE ACCIONES INFERIOR -->
+            <div class="mt-4 pt-3 border-t flex flex-wrap justify-between items-center gap-2">
+                <span id="contadorPalabras" class="text-[10px] font-mono text-oliva uppercase tracking-wider">Palabras: 0</span>
+                <div class="flex gap-2">
+                    <button onclick="limpiarLienzoActual()" class="px-4 py-1.5 border border-stone-300 text-stone-600 rounded-lg text-xs hover:bg-stone-50 transition-colors">Limpiar Borrador</button>
+                    <button onclick="guardarProgresoLocal()" class="px-5 py-1.5 bg-oliva text-white font-medium rounded-lg text-xs hover:bg-oliva/90 shadow-sm transition-colors">Guardar en Navegador 💾</button>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- LÓGICA DE CONTROL INTERACTIVO DE LA APP (JAVASCRIPT) -->
+    <script>
+        let propuestaActiva = 1;
+
+        // Cambiar entre pestañas de consulta (Columna Izquierda)
+        function activarConsulta(tabId) {
+            document.querySelectorAll('.tab-contenido').forEach(content => content.classList.remove('activa'));
+            document.getElementById('info-' + tabId).classList.add('activa');
+
+            // Resetear estilos de los botones de pestañas
+            ['cuento1', 'cuento2', 'cuento3', 'conectores'].forEach(id => {
+                const mapBtn = { 'cuento1': 'btnCuento1', 'cuento2': 'btnCuento2', 'cuento3': 'btnCuento3', 'conectores': 'btnConectores' };
+                const btn = document.getElementById(mapBtn[id]);
+                if (id === tabId) {
+                    btn.className = "flex-1 text-center py-1.5 px-2 text-[11px] font-bold rounded-md bg-white text-terracota shadow-sm transition-all";
+                } else {
+                    btn.className = "flex-1 text-center py-1.5 px-2 text-[11px] font-bold rounded-md text-oliva hover:bg-white/50 transition-all";
+                }
+            });
+        }
+
+        // Cambiar entre propuestas de redacción (Columna Derecha)
+        function cambiarPropuesta(idProp) {
+            propuestaActiva = idProp;
+            document.querySelectorAll('.propuesta-text').forEach(c => c.classList.remove('activa'));
+            document.getElementById('contenedor-prop' + idProp).classList.add('activa');
+
+            // Actualizar diseño de botones
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById('btnProp' + i);
+                if (i === idProp) {
+                    btn.className = "px-3 py-1 font-bold rounded bg-white text-terracota shadow-sm";
+                } else {
+                    btn.className = "px-3 py-1 font-bold rounded text-stone-500 hover:text-carbon";
+                }
+            }
+            actualizarContador();
+        }
+
+        // Lógica del contador de palabras dinámico
+        function actualizarContador() {
+            const texto = document.getElementById('txtProp' + propuestaActiva).value.trim();
+            const palabras = texto === "" ? 0 : texto.split(/\s+/).length;
+            document.getElementById('contadorPalabras').textContent = "Palabras: " + palabras;
+        }
+
+        // Asignar escuchas de teclado a los tres cuadros de texto
+        for (let i = 1; i <= 3; i++) {
+            document.getElementById('txtProp' + i).addEventListener('input', actualizarContador);
+        }
+
+        // Acción de limpiar el borrador seleccionado
+        function limpiarLienzoActual() {
+            if (confirm("¿Segura de que quieres borrar el texto de la Propuesta " + propuestaActiva + "?")) {
+                document.getElementById('txtProp' + propuestaActiva).value = "";
+                actualizarContador();
+            }
+        }
+
+        // Guardar las propuestas localmente en el almacenamiento del navegador para no perder el progreso
+        function guardarProgresoLocal() {
+            localStorage.setItem('rulfiano_prop1', document.getElementById('txtProp1').value);
+            localStorage.setItem('rulfiano_prop2', document.getElementById('txtProp2').value);
+            localStorage.setItem('rulfiano_prop3', document.getElementById('txtProp3').value);
+            alert("¡Borradores guardados con éxito en la memoria del navegador!");
+        }
+
+        // Recuperar automáticamente los borradores guardados al abrir la aplicación
+        window.onload = function() {
+            if (localStorage.getItem('rulfiano_prop1')) document.getElementById('txtProp1').value = localStorage.getItem('rulfiano_prop1');
+            if (localStorage.getItem('rulfiano_prop2')) document.getElementById('txtProp2').value = localStorage.getItem('rulfiano_prop2');
+            if (localStorage.getItem('rulfiano_prop3')) document.getElementById('txtProp3').value = localStorage.getItem('rulfiano_prop3');
+            actualizarContador();
+        }
+    </script>
+</body>
+</html>
